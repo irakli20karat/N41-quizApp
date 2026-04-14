@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= title %></title>
+    <link rel='stylesheet' href='/stylesheets/style.css' />
+  </head>
+  <body>
+    <div class="result-container">
+      <h1><%= title %></h1>
+      <hr/>
+      
+      <p class="question-text" style="text-align: center;">
+        თქვენი ქულაა: <strong><%= correct %> / <%= total %></strong>
+      </p>
+
+      <div class="message-box">
+        <%- correct >= total 
+            ? '<h3 class="h3-winner" style="color: #D8D365; text-align: center;">გილოცავთ! თქვენ აიღეთ მაქსიმალური ქულა!</h3>' 
+            : '<h3 class="h3-default" style="text-align: center;">კარგი ცდა იყო!</h3>' 
+        %>
+      </div>
+
+      <hr/>
+
+      <footer>
+        <a href="/" class="retry-button">თავიდან ცდა</a>
+      </footer>
+    </div>
+  </body>
+</html>

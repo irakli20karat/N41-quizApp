@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= title %></title>
+    <link rel='stylesheet' href='/stylesheets/style.css' />
+  </head>
+  <body>
+    <h1><%= title %></h1>
+    <hr/>
+    <form action="/submit" method="POST">
+      <% questions.forEach(q => { %>
+        <div>
+          <p class="question-text"><%= q.text %></p> <ul>
+            <% q.options.forEach((o, i) => { %>
+              <li>
+                <input type="radio" id="q<%= q.id %>_o<%= i %>" name="<%= q.id %>" value="<%= i %>" required>
+                <label for="q<%= q.id %>_o<%= i %>"><%= o %></label>
+              </li>
+            <% }) %>
+          </ul>
+        </div>
+      <% }) %><br/>
+      <button type="submit">პასუხების შემოწმება</button>
+    </form>
+  </body>
+</html>
